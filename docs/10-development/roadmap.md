@@ -138,3 +138,21 @@ Next milestone: REL-001.
 - Public distribution: pending template provenance review
 - Commercial narration rights: unresolved
 - Status: private release completed; public release pending
+
+## Future milestone - WEB-001
+
+Status: Deferred by user decision.
+
+Future scope:
+- Browser-based documentary creator.
+- Reuse the existing Python production engine.
+- Local API and project preparation interface.
+- Production progress and browser video preview.
+- Security, validation and integration testing.
+- Evaluate deployment resources and hosting costs.
+
+Architecture and implementation require fresh review
+before development begins.
+
+Current scope remains documentation and local
+documentary production. No web application implemented.

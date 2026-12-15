@@ -109,6 +109,22 @@ npx hyperframes@0.10.40 doctor
 Internet access is required for online narration
 and some browser dependencies.
 
+
+## How to Use AI Documentary Studio
+
+**[Open the complete interactive-style user guide](docs/07-user-guide/USER_GUIDE.md)**
+
+| Step | Action |
+|---|---|
+| 1 | Choose a documentary topic |
+| 2 | Prepare research and narration |
+| 3 | Configure scenes, language and style |
+| 4 | Run the production pipeline |
+| 5 | Review the MP4, captions and metadata |
+
+The guide includes workflow diagrams, expandable
+instructions, examples and troubleshooting.
+
 ## Quick Start
 
 From the repository root:

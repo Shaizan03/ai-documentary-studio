@@ -313,3 +313,13 @@ Next milestone: REL-001.
 - Public distribution: pending template provenance review
 - Commercial narration rights: unresolved
 - Status: private release completed; public release pending
+
+## GUIDE-001
+
+Status: Completed: 235 automated tests passed; formatting check passed.
+
+- Added comprehensive user guide.
+- Added README navigation.
+- Recorded WEB-001 as deferred.
+- No production engine or dependency changes.
+- Preserve v0.1.0 and private repository visibility.
