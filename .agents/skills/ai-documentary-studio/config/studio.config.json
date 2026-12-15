@@ -1,0 +1,104 @@
+{
+  "version": "1.1.0",
+  "hardwareProfile": {
+    "os": "Windows 11",
+    "ramGB": 8,
+    "workers": 1,
+    "lowMemoryMode": true,
+    "sequentialExecution": true,
+    "browserGpu": "auto",
+    "protocolTimeoutMs": 600000,
+    "framesCacheDir": "off",
+    "waitForRenderLock": false
+  },
+  "videoDefaults": {
+    "resolution": "720p",
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "aspectRatio": "9:16",
+    "defaultQuality": "looks",
+    "testQuality": "looks",
+    "defaultStyle": "cinematic",
+    "maxDocumentaryDurationSeconds": 35,
+    "maxSinglePassDurationSeconds": 35,
+    "skipLongFormTesting": true,
+    "skip1080pTesting": true,
+    "defaultFormat": "vertical"
+  },
+  "media": {
+    "maxImageWidth": 1280,
+    "maxImageHeight": 720,
+    "maxVideoWidth": 1280,
+    "maxVideoHeight": 720,
+    "maxVideoFps": 24,
+    "maxVideoClipDurationSeconds": 10,
+    "allowedAutoSources": [
+      "wikimedia_commons",
+      "nasa_images"
+    ],
+    "allowedCommercialLicenses": [
+      "CC0",
+      "Public Domain",
+      "CC-BY 4.0",
+      "CC-BY 3.0"
+    ]
+  },
+  "voices": {
+    "en": {
+      "male_documentary": "en-US-AndrewMultilingualNeural",
+      "female_documentary": "en-US-AvaMultilingualNeural",
+      "indian_male": "en-IN-PrabhatNeural",
+      "indian_female": "en-IN-NeerjaNeural",
+      "defaultRate": "-4%",
+      "defaultPitch": "-2Hz"
+    },
+    "hi": {
+      "male_documentary": "hi-IN-MadhurNeural",
+      "female_documentary": "hi-IN-SwaraNeural",
+      "defaultRate": "+4%",
+      "defaultPitch": "+0Hz"
+    },
+    "hinglish": {
+      "male_documentary": "en-US-AndrewMultilingualNeural",
+      "female_documentary": "en-IN-NeerjaNeural",
+      "hindi_fallback": "hi-IN-MadhurNeural",
+      "defaultRate": "-2%",
+      "defaultPitch": "+0Hz"
+    }
+  },
+  "subtitles": {
+    "maxWordsPerCue": 8,
+    "maxCharsPerCue": 46,
+    "minCueDurationSeconds": 0.6,
+    "maxCueDurationSeconds": 3.5
+  },
+  "audio": {
+    "targetVoiceLUFS": -16,
+    "targetBgmPreDuckLUFS": -26,
+    "bgmGainWhenSpeaking": 0.16,
+    "bgmGainIdle": 0.35,
+    "transitionSfxGain": 0.35,
+    "animationSfxGain": 0.45,
+    "sfxDefaultGain": 0.45,
+    "fadeInSeconds": 0.8,
+    "fadeOutSeconds": 1.2
+  },
+  "compliance": {
+    "edgeTtsCommercialWarning": "Edge-TTS uses Microsoft Edge's online Read Aloud service and is not a licensed commercial Azure AI Speech API. Obtain a licensed TTS/voiceover or verify commercial rights before monetized YouTube publishing.",
+    "requireLicenseLog": true,
+    "blockUnverifiedAssetsInStrictMode": true
+  },
+  "videoProfiles": {
+    "vertical": {
+      "width": 720,
+      "height": 1280,
+      "aspectRatio": "9:16"
+    },
+    "landscape": {
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": "16:9"
+    }
+  }
+}

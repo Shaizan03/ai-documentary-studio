@@ -1,0 +1,13 @@
+{
+  "name": "__PROJECT_ID__",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.10.40 check",
+    "lint": "npx --yes hyperframes@0.10.40 lint",
+    "snapshot": "npx --yes hyperframes@0.10.40 snapshot --at 0.5,2.5,5.0,8.5",
+    "render:draft": "npx --yes hyperframes@0.10.40 render --workers 1 --low-memory-mode --fps 24 --quality draft --protocol-timeout 600000 -o renders/preview_720p.mp4",
+    "render": "npx --yes hyperframes@0.10.40 render --workers 1 --low-memory-mode --fps 24 --quality looks --protocol-timeout 600000 -o renders/final_720p.mp4",
+    "render:1080p": "npx --yes hyperframes@0.10.40 render --workers 1 --low-memory-mode --fps 24 --quality looks --resolution 1080p --protocol-timeout 600000 -o renders/final_1080p.mp4"
+  }
+}

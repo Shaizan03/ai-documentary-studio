@@ -1,0 +1,137 @@
+{
+  "cinematic": {
+    "label": "Cinematic Documentary",
+    "description": "Dramatic dark-obsidian framing, warm amber highlights, slow Ken Burns motion, and atmospheric pacing.",
+    "theme": {
+      "bgPrimary": "#070b12",
+      "bgSecondary": "#172136",
+      "accent": "#f59e0b",
+      "accent2": "#38bdf8",
+      "ink": "#f8fafc",
+      "muted": "#cbd5e1",
+      "cardBg": "rgba(15, 23, 42, 0.90)",
+      "borderAccent": "rgba(251, 191, 36, 0.42)",
+      "fontHeading": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontBody": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif"
+    },
+    "audio": {
+      "bgmMood": "ambient-orchestral",
+      "bgmVolume": 0.16,
+      "transitionSfx": "transition_whoosh.mp3",
+      "animationSfx": "reveal_hit.mp3"
+    },
+    "motion": {
+      "transitionStyle": "cross-zoom",
+      "kenBurnsScale": 1.08,
+      "ease": "power3.out"
+    }
+  },
+  "historical": {
+    "label": "Historical Archive",
+    "description": "Warm sepia-charcoal tones, antique bronze accents, serif headlines, and chronological storytelling.",
+    "theme": {
+      "bgPrimary": "#14100c",
+      "bgSecondary": "#292018",
+      "accent": "#d97706",
+      "accent2": "#fbbf24",
+      "ink": "#faf5ef",
+      "muted": "#d6cbbf",
+      "cardBg": "rgba(32, 24, 18, 0.92)",
+      "borderAccent": "rgba(217, 119, 6, 0.50)",
+      "fontHeading": "Georgia, \"Noto Serif Devanagari\", serif",
+      "fontBody": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif"
+    },
+    "audio": {
+      "bgmMood": "warm-strings-archival",
+      "bgmVolume": 0.15,
+      "transitionSfx": "transition_whoosh.mp3",
+      "animationSfx": "reveal_hit.mp3"
+    },
+    "motion": {
+      "transitionStyle": "archival-dissolve",
+      "kenBurnsScale": 1.06,
+      "ease": "power2.out"
+    }
+  },
+  "investigative": {
+    "label": "Investigative Dossier",
+    "description": "High-contrast slate noir, crimson and cyan evidence callouts, crisp dossier markers, and sharp transitions.",
+    "theme": {
+      "bgPrimary": "#090c10",
+      "bgSecondary": "#141b24",
+      "accent": "#ef4444",
+      "accent2": "#38bdf8",
+      "ink": "#f8fafc",
+      "muted": "#cbd5e1",
+      "cardBg": "rgba(12, 17, 24, 0.94)",
+      "borderAccent": "rgba(239, 68, 68, 0.50)",
+      "fontHeading": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontBody": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif"
+    },
+    "audio": {
+      "bgmMood": "minimal-pulse-tension",
+      "bgmVolume": 0.14,
+      "transitionSfx": "transition_whoosh.mp3",
+      "animationSfx": "chart_tick.mp3"
+    },
+    "motion": {
+      "transitionStyle": "dossier-slide",
+      "kenBurnsScale": 1.05,
+      "ease": "power4.out"
+    }
+  },
+  "educational": {
+    "label": "Educational Explainer",
+    "description": "Clear deep-navy studio canvas, sky-blue and emerald highlights, and structured visual clarity.",
+    "theme": {
+      "bgPrimary": "#0b1324",
+      "bgSecondary": "#172542",
+      "accent": "#38bdf8",
+      "accent2": "#10b981",
+      "ink": "#f8fafc",
+      "muted": "#cbd5e1",
+      "cardBg": "rgba(15, 27, 50, 0.90)",
+      "borderAccent": "rgba(56, 189, 248, 0.45)",
+      "fontHeading": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontBody": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif"
+    },
+    "audio": {
+      "bgmMood": "light-curious-synth",
+      "bgmVolume": 0.14,
+      "transitionSfx": "transition_whoosh.mp3",
+      "animationSfx": "chart_tick.mp3"
+    },
+    "motion": {
+      "transitionStyle": "clean-slide",
+      "kenBurnsScale": 1.04,
+      "ease": "power2.out"
+    }
+  },
+  "modern_infographic": {
+    "label": "Modern Infographic",
+    "description": "Midnight-indigo vector aesthetic with cyan/amber/violet KPIs, geometric grids, and crisp data motion.",
+    "theme": {
+      "bgPrimary": "#090e1c",
+      "bgSecondary": "#191c3a",
+      "accent": "#06b6d4",
+      "accent2": "#fbbf24",
+      "ink": "#f8fafc",
+      "muted": "#cbd5e1",
+      "cardBg": "rgba(17, 22, 46, 0.92)",
+      "borderAccent": "rgba(6, 182, 212, 0.50)",
+      "fontHeading": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontBody": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif"
+    },
+    "audio": {
+      "bgmMood": "modern-tech-pulse",
+      "bgmVolume": 0.15,
+      "transitionSfx": "transition_whoosh.mp3",
+      "animationSfx": "chart_tick.mp3"
+    },
+    "motion": {
+      "transitionStyle": "grid-snap",
+      "kenBurnsScale": 1.03,
+      "ease": "power3.out"
+    }
+  }
+}

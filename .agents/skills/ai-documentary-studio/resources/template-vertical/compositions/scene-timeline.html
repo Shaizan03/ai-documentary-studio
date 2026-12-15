@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id": "title", "type": "string", "label": "Title", "default": "Historical milestones"}, {"id": "eventsJson", "type": "string", "label": "Event records JSON", "default": "[]"}, {"id": "y1", "type": "string", "label": "y1", "default": ""}, {"id": "l1", "type": "string", "label": "l1", "default": ""}, {"id": "y2", "type": "string", "label": "y2", "default": ""}, {"id": "l2", "type": "string", "label": "l2", "default": ""}, {"id": "y3", "type": "string", "label": "y3", "default": ""}, {"id": "l3", "type": "string", "label": "l3", "default": ""}]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=720, height=1280">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+/* THEME_VARS_START */
+      :root {
+        --bg-primary: #070b12;
+        --bg-secondary: #172136;
+        --accent: #f59e0b;
+        --accent-2: #38bdf8;
+        --ink: #f8fafc;
+        --muted: #cbd5e1;
+        --card-bg: rgba(15, 23, 42, 0.90);
+        --border-accent: rgba(251, 191, 36, 0.42);
+        --font-heading: "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif;
+        --font-body: "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif;
+      }
+      /* THEME_VARS_END */
+* { box-sizing:border-box; }
+html,body {
+  margin:0;width:720px;height:1280px;
+  overflow:hidden;background:var(--bg-primary);
+  color:var(--ink);font-family:var(--font-body);
+}
+#scene-timeline-root {
+  position:relative;
+  width:720px;height:1280px;
+  padding:230px 180px 530px 80px;
+  background:radial-gradient(circle at 25% 20%,
+    var(--bg-secondary),var(--bg-primary) 80%);
+}
+.kicker {
+  font-size:20px;font-weight:700;
+  letter-spacing:2px;color:var(--accent-2);
+}
+.title {
+  font-family:var(--font-heading);
+  font-size:36px;line-height:1.2;
+  margin:8px 0;overflow-wrap:anywhere;
+}
+.note {
+  color:var(--muted);font-size:20px;
+  line-height:1.3;margin-bottom:12px;
+}
+#visual-content {
+  display:grid;gap:10px;
+  grid-template-columns:1fr;
+}
+#visual-content svg {
+  display:block;
+  height:260px;
+}
+.legend {
+  display:grid;gap:5px;
+  font-size:20px;line-height:1.2;
+  overflow-wrap:anywhere;
+  align-content:center;
+}
+.event {
+  padding:10px 16px;
+  background:var(--card-bg);
+  border-left:4px solid var(--accent);
+  border-radius:6px;
+  overflow-wrap:anywhere;
+}
+.date {
+  font-size:24px;font-weight:700;
+  color:var(--accent);
+}
+.event-label {
+  font-size:22px;line-height:1.3;
+  color:var(--ink);
+}
+#visual-warning {
+  color:var(--muted);font-size:24px;
+}
+</style>
+</head>
+<body>
+<div id="scene-timeline-root"
+ data-composition-id="scene-timeline"
+ data-start="0" data-duration="10"
+ data-width="720" data-height="1280" data-fps="24">
+  <div id="timeline-content-clip" class="clip" data-start="0" data-duration="10">
+    <div class="kicker">CHRONOLOGY</div>
+    <h2 class="title" id="visual-title">Historical milestones</h2>
+    <div class="note">Recorded events - research review required</div>
+    <div id="visual-content"></div>
+    <div id="visual-warning">No data supplied</div>
+  </div>
+</div>
+<script>
+(function(){
+  const root = document.getElementById("scene-timeline-root");
+  const vars = window.__hyperframes &&
+    typeof window.__hyperframes.getVariables === "function"
+    ? window.__hyperframes.getVariables() : {};
+  const duration = Number(root.dataset.duration);
+  const content = document.getElementById("visual-content");
+  const warning = document.getElementById("visual-warning");
+  const tl = gsap.timeline({paused:true});
+
+  document.getElementById("visual-title").textContent =
+    vars.title || "Historical milestones";
+
+  try {
+
+let events;
+
+if (vars.eventsJson && vars.eventsJson !== "[]") {
+  events = JSON.parse(vars.eventsJson);
+} else {
+  events = [1,2,3].map(i => ({
+    date:vars["y"+i], label:vars["l"+i]
+  })).filter(e => e.date && e.label);
+}
+
+if (!Array.isArray(events) || events.length < 1 ||
+    events.length > 4) throw new Error("Missing events");
+
+events.forEach((event,i) => {
+  if (!event || typeof event.date !== "string" ||
+      typeof event.label !== "string" ||
+      !event.date.trim() || !event.label.trim())
+    throw new Error("Invalid event");
+
+  const card = document.createElement("div");
+  card.className = "event";
+  const date = document.createElement("div");
+  date.className = "date";
+  date.textContent = event.date;
+  const label = document.createElement("div");
+  label.className = "event-label";
+  label.textContent = event.label;
+  card.appendChild(date);
+  card.appendChild(label);
+  content.appendChild(card);
+
+  tl.fromTo(card,{opacity:0,x:-12},
+    {opacity:1,x:0,duration:duration*0.15,
+     ease:"power2.out"},duration*(0.05+i*0.14));
+});
+
+    warning.style.display = "none";
+  } catch(error) {
+    tl.clear();
+    content.replaceChildren();
+    warning.textContent = "Visual data missing or invalid";
+  }
+
+  tl.to(root,{opacity:1,duration:duration},0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["scene-timeline"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

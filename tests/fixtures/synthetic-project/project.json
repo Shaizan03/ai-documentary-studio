@@ -1,0 +1,62 @@
+{
+  "id": "synthetic-project",
+  "title": "Synthetic QA Fixture",
+  "style": "cinematic",
+  "language": "en",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "__RATE__",
+  "pitch": "__PITCH__",
+  "video": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "quality": "looks",
+    "maxDurationSeconds": 35,
+    "aspectRatio": "9:16"
+  },
+  "audio": {
+    "bgmPath": "",
+    "bgmVolume": 0.16,
+    "autoBalanceBgm": true,
+    "transitionSfxPath": "assets/audio/sfx/transition_whoosh.mp3",
+    "transitionSfxVolume": 0.35,
+    "sfx": [
+      {
+        "path": "assets/audio/sfx/reveal_hit.mp3",
+        "start": 0.1,
+        "volume": 0.2
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "title": "Opening Hook",
+      "composition": "compositions/scene-title.html",
+      "start": 0.0,
+      "duration": 10.0,
+      "narration": "This is synthetic test narration.",
+      "sourceIds": [],
+      "sfxCues": [],
+      "variables": {
+        "eyebrow": "DOCUMENTARY BRIEF",
+        "headline": "__PROJECT_TITLE__",
+        "subhead": "Research Draft - Review Required"
+      }
+    }
+  ],
+  "youtube": {
+    "primaryTitle": "__PROJECT_TITLE__",
+    "alternateTitles": [
+      "The Untold Story of __PROJECT_TITLE__"
+    ],
+    "hook": "A documentary draft exploring the story behind __PROJECT_TITLE__.",
+    "tags": [
+      "documentary",
+      "mini documentary",
+      "explainer",
+      "history",
+      "science"
+    ]
+  }
+}

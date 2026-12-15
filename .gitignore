@@ -1,0 +1,29 @@
+# Generated projects and outputs (source-only portfolio)
+/documentary-demo/
+/dubai-hindi-documentary/
+/phase1-smoke-test/
+/skylab-hindi-short/
+/vertical-smoke-test/
+/.dist/
+**/renders/
+**/assets/audio/
+**/assets/media/
+**/exports/
+**/node_modules/
+**/__pycache__/
+**/.cache/
+**/.hyperframes/
+*.bak
+*.pyc
+*.mp4
+*.mp3
+*.wav
+*.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*secret*.json
+studio-*-audit.txt
+# Ignore rules are not a secret scanner; stage only reviewed source files.

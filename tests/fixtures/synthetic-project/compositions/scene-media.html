@@ -1,0 +1,242 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id": "mediaPath", "type": "string", "label": "Media Path", "default": ""}, {"id": "mediaType", "type": "string", "label": "Media Type (photo|video)", "default": "photo"}, {"id": "kicker", "type": "string", "label": "Kicker", "default": "VISUAL ARCHIVE"}, {"id": "headline", "type": "string", "label": "Headline", "default": "Documentary visual"}, {"id": "credit", "type": "string", "label": "Attribution Credit", "default": "Asset rights review required"}, {"id": "kenBurnsScale", "type": "number", "label": "Ken Burns End Scale", "default": 1.08}, {"id": "mediaFit", "type": "string", "label": "Media framing", "default": "contain"}, {"id": "mediaStart", "type": "number", "label": "Video trim offset", "default": 0}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+
+      /* THEME_VARS_START */
+:root {
+        --bg-primary: #070b12;
+        --bg-secondary: #172136;
+        --accent: #f59e0b;
+        --accent-2: #38bdf8;
+        --ink: #f8fafc;
+        --muted: #cbd5e1;
+        --card-bg: rgba(15, 23, 42, 0.90);
+        --border-accent: rgba(251, 191, 36, 0.42);
+        --font-heading: "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif;
+        --font-body: "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif;
+      }
+/* THEME_VARS_END */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: var(--bg-primary);
+        color: var(--ink);
+        font-family: var(--font-body);
+      }
+      #scene-media-root {
+        position: relative;
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: radial-gradient(circle at 70% 25%, var(--bg-secondary) 0%, var(--bg-primary) 75%);
+      }
+      .media-stage {
+        position: absolute;
+        inset: 0;
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+      }
+      .media-asset {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        transform-origin: center center;
+      }
+      .media-fallback {
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 35% 30%, var(--bg-secondary) 0%, var(--bg-primary) 72%);
+      }
+
+      .kicker {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+
+
+
+
+
+.scrim-panel {
+
+    position: absolute;
+    z-index: 10;
+    top: 230px; left: 80px; width: 460px;
+    margin: 0;
+    padding: 24px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-accent);
+    overflow-wrap: anywhere;
+
+}
+.headline {
+
+    font-family: var(--font-heading);
+    font-size: 36px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+
+}
+.credit-pill {
+
+    position: absolute;
+    top: 630px; left: 80px; width: 460px;
+    z-index: 12;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--card-bg);
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+
+}
+
+</style>
+  </head>
+  <body>
+    <div
+      id="scene-media-root"
+      data-composition-id="scene-media"
+      data-start="0"
+      data-duration="10"
+      data-width="720"
+      data-height="1280"
+      data-fps="24"
+    >
+      <div id="media-stage" class="media-stage clip" data-start="0" data-duration="10">
+        <div id="media-fallback" class="media-fallback"></div>
+      </div>
+
+      <div id="media-card" class="scrim-panel clip" data-start="0" data-duration="10">
+        <div id="media-kicker" class="kicker">VISUAL ARCHIVE</div>
+        <h2 id="media-headline" class="headline">Documentary visual</h2>
+      </div>
+
+      <div id="media-credit" class="credit-pill clip" data-start="0" data-duration="10">
+        Asset rights review required
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+
+        if (vars.kicker) document.getElementById("media-kicker").textContent = vars.kicker;
+        if (vars.headline) document.getElementById("media-headline").textContent = vars.headline;
+        if (vars.credit) document.getElementById("media-credit").textContent = vars.credit;
+
+        const stage = document.getElementById("media-stage");
+        const mediaPath = (vars.mediaPath || "").trim();
+        const mediaType = (vars.mediaType || "photo").toLowerCase();
+
+        const root = document.getElementById("scene-media-root");
+        const duration = Number(root.dataset.duration);
+        const rawScale = Number(vars.kenBurnsScale || 1.08);
+        const endScale = Number.isFinite(rawScale)
+          ? Math.max(1, Math.min(1.15, rawScale)) : 1.08;
+
+        const fit = vars.mediaFit === "cover"
+          ? "cover" : "contain";
+
+        const rawOffset = Number(vars.mediaStart || 0);
+        const offset = Number.isFinite(rawOffset)
+          ? Math.max(0, rawOffset) : 0;
+
+
+        if (mediaPath) {
+          stage.innerHTML = "";
+          if (mediaType === "video") {
+            const vid = document.createElement("video");
+            vid.id = "media-el";
+
+            vid.className = "media-asset clip";
+            vid.style.objectFit = fit;
+            vid.setAttribute("data-start", "0");
+            vid.setAttribute("data-duration", String(duration));
+            vid.setAttribute("data-media-start", String(offset));
+            vid.setAttribute("data-volume", "0");
+            vid.setAttribute("data-has-audio", "false");
+
+            vid.src = mediaPath;
+            vid.muted = true;
+            vid.setAttribute("muted", "");
+            vid.setAttribute("playsinline", "");
+            vid.setAttribute("preload", "auto");
+            stage.appendChild(vid);
+          } else {
+            const img = document.createElement("img");
+            img.id = "media-el";
+
+            img.className = "media-asset";
+            img.style.objectFit = fit;
+
+            img.src = mediaPath;
+            img.alt = vars.headline || "Documentary visual";
+            stage.appendChild(img);
+          }
+        }
+
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(
+          "#media-card",
+          { opacity: 0.9, y: 10 },
+          { opacity: 1, y: 0, duration: Math.min(0.65, duration * 0.2), ease: "power2.out" },
+          0
+        ).fromTo(
+          "#media-credit",
+          { opacity: 0 },
+          { opacity: 1, duration: Math.min(0.5, duration * 0.15) },
+          Math.min(0.3, duration * 0.1)
+        );
+
+        if (document.getElementById("media-el") && mediaType !== "video") {
+          tl.fromTo(
+            "#media-el",
+            { scale: 1.0, x: 0, y: 0 },
+            { scale: fit === "cover" ? endScale : 1, x: 0, y: 0, duration: duration, ease: "none" },
+            0
+          );
+        }
+
+
+        tl.to(root, {opacity: 1, duration: duration}, 0);
+        window.__timelines["scene-media"] = tl;
+
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

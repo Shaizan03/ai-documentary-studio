@@ -1,0 +1,153 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"eyebrow","type":"string","label":"Eyebrow","default":"DOCUMENTARY BRIEF"},
+    {"id":"headline","type":"string","label":"Headline","default":"The Architecture of Discovery"},
+    {"id":"subhead","type":"string","label":"Subhead","default":"Research Draft - Review Required"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+
+      /* THEME_VARS_START */
+      :root {
+        --bg-primary: #070b12;
+        --bg-secondary: #172136;
+        --accent: #f59e0b;
+        --accent-2: #38bdf8;
+        --ink: #f8fafc;
+        --muted: #cbd5e1;
+        --card-bg: rgba(15, 23, 42, 0.90);
+        --border-accent: rgba(251, 191, 36, 0.42);
+        --font-heading: "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif;
+        --font-body: "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif;
+      }
+      /* THEME_VARS_END */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: var(--bg-primary);
+        color: var(--ink);
+        font-family: var(--font-body);
+      }
+      #scene-title-root {
+        position: relative;
+        width: 720px;
+        height: 1280px;
+        padding: 160px 180px 530px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: var(--bg-primary);
+        background-image:
+          radial-gradient(circle at 80% 22%, var(--bg-secondary) 0%, var(--bg-primary) 72%),
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 100% 100%, 64px 64px, 64px 64px;
+      }
+      .eyebrow {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      .accent-rule {
+        width: 120px;
+        height: 4px;
+        background: var(--accent);
+        margin-bottom: 24px;
+        transform-origin: left center;
+      }
+
+
+
+
+
+
+
+
+
+
+
+
+.headline {
+
+    max-width: 100%;
+    font-family: var(--font-heading);
+    font-size: 46px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+
+}
+.subhead {
+
+    max-width: 100%;
+    font-size: 26px;
+    line-height: 1.4;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+
+}
+
+</style>
+  </head>
+  <body>
+    <div
+      id="scene-title-root"
+      data-composition-id="scene-title"
+      data-start="0"
+      data-duration="10"
+      data-width="720"
+      data-height="1280"
+      data-fps="24"
+    >
+      <div id="title-block" class="clip" data-start="0" data-duration="10">
+        <div id="eyebrow" class="eyebrow">DOCUMENTARY BRIEF</div>
+        <div id="accent-rule" class="accent-rule"></div>
+        <h1 id="headline" class="headline">The Architecture of Discovery</h1>
+        <p id="subhead" class="subhead">Research Draft - Review Required</p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const vars =
+          window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+            ? window.__hyperframes.getVariables()
+            : {};
+        if (vars.eyebrow) document.getElementById("eyebrow").textContent = vars.eyebrow;
+        if (vars.headline) document.getElementById("headline").textContent = vars.headline;
+        if (vars.subhead) document.getElementById("subhead").textContent = vars.subhead;
+
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#eyebrow", { opacity: 0.85, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0)
+          .fromTo("#accent-rule", { scaleX: 0.35, opacity: 0.9 }, { scaleX: 1, opacity: 1, duration: 0.65, ease: "power2.out" }, 0.1)
+          .fromTo("#headline", { opacity: 0.92, y: 12 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 0.15)
+          .fromTo("#subhead", { opacity: 0.6, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0.35);
+        window.__timelines["scene-title"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
