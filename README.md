@@ -1,5 +1,7 @@
 # AI Documentary Studio
 
+[![CI](https://github.com/Shaizan03/ai-documentary-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Shaizan03/ai-documentary-studio/actions/workflows/ci.yml)
+
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![Platform](https://img.shields.io/badge/Platform-Windows%2011-blue)
 ![HyperFrames](https://img.shields.io/badge/HyperFrames-0.10.40-purple)
