@@ -299,3 +299,17 @@ Known limitations:
 - Legacy skill documentation requires release reconciliation.
 
 Next milestone: REL-001.
+
+## REL-001 - Private development preview v0.1.0
+
+- Release date: 2026-12-15
+- Source commit: 4f7ffa2
+- Local automated tests: 235 passed
+- GitHub Actions: successful cloud workflow
+- CI status badge: added
+- GitHub pre-release: published
+- Repository visibility: private
+- Original working projects: preserved
+- Public distribution: pending template provenance review
+- Commercial narration rights: unresolved
+- Status: private release completed; public release pending
